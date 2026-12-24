@@ -9,7 +9,7 @@
   {
     "email": "Email loan-2\nHow can I apply for a business loan of Rs 6500?",
     "queue": "loan application",
-    "summary": "Customer asks how to apply for a Rs 6500 business loan.",
+    "summary": "Customer asks how to apply for a Rs 6500 results.jsonbusiness loan.",
     "confidence": 0.97,
     "needs_review": false
   },

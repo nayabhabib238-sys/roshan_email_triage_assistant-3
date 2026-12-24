@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email triage results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Email triage results</h1>
+  <p class="note">Sample data only. These are not real customer emails.</p>
+
+  <nav aria-label="Filter emails">
+    <a href="{{ url_for('index') }}" {% if not review_only %}class="active" aria-current="page"{% endif %}>All emails ({{ total }})</a>
+    <a href="{{ url_for('index', filter='review') }}" {% if review_only %}class="active" aria-current="page"{% endif %}>Needs review ({{ flagged_count }})</a>
+  </nav>
+
+  {% if emails %}
+  <table>
+    <thead>
+      <tr><th>Subject</th><th>Queue</th><th>Summary</th><th>Confidence</th><th>Review</th></tr>
+    </thead>
+    <tbody>
+    {% for email in emails %}
+      <tr {% if email.needs_review %}class="flagged"{% endif %}>
+        <td data-label="Subject">{{ email.subject }}</td>
+        <td data-label="Queue">{{ email.queue }}</td>
+        <td data-label="Summary">{{ email.summary }}</td>
+        <td data-label="Confidence">{{ "%.0f%%"|format(email.confidence * 100) }}</td>
+        <td data-label="Review">
+          {% if email.needs_review %}<span class="badge review">Needs review</span>
+          {% else %}<span class="badge ok">OK</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No emails to show.</p>
+  {% endif %}
+</main>
+</body>
+</html>
